@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NovaScribe Pro | Antigravity</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;700&family=Inter:wght@300;400;600&family=Lora:ital,wght@0,400;1,400&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="theme-standard">
+
+    <header class="glass-header">
+        <nav class="menu-bar">
+            <div class="menu-item">File
+                <div class="dropdown">
+                    <button onclick="newDocument()">New Document</button>
+                    <button onclick="exportToText()">Save as .txt</button>
+                    <button onclick="window.print()">Print / Export PDF</button>
+                </div>
+            </div>
+            <div class="menu-item" onclick="toggleSearch()">Search (Ctrl+F)</div>
+            <div class="brand-container" onclick="toggleAbout()">
+                <img src="logo.png" class="brand-logo" alt="NovaScribe Logo">
+                <span class="brand-text">NOVASCRIBE</span>
+            </div>
+        </nav>
+
+        <div class="ribbon">
+            <div class="tool-group">
+                <select id="fontFamily" onchange="exec('fontName', this.value)">
+                    <option value="Inter">Sans: Inter</option>
+                    <option value="Lora">Serif: Lora</option>
+                    <option value="Outfit">Modern: Outfit</option>
+                </select>
+            </div>
+            <div class="tool-group">
+                <button onclick="exec('bold')"><b>B</b></button>
+                <button onclick="exec('italic')"><i>I</i></button>
+                <button onclick="exec('underline')"><u>U</u></button>
+                <input type="color" onchange="exec('foreColor', this.value)" class="color-dot">
+            </div>
+            <div class="tool-group theme-tabs">
+                <span onclick="setTheme('standard')">Light</span>
+                <span onclick="setTheme('midnight')">Dark</span>
+                <span onclick="setTheme('sepia')">Sepia</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="workspace">
+        <aside class="sidebar left-panel">
+            <div class="panel-head">MY LIBRARY</div>
+            <div id="document-list"></div>
+        </aside>
+
+        <section class="editor-viewport">
+            <div id="search-bar" class="search-overlay">
+                <input type="text" id="find-input" placeholder="Find...">
+                <input type="text" id="replace-input" placeholder="Replace...">
+                <button onclick="performReplace()">Replace All</button>
+                <button onclick="toggleSearch()">×</button>
+            </div>
+
+            <div id="editor" class="paper-sheet" contenteditable="true" spellcheck="true">
+                <h1>NovaScribe Project</h1>
+                <p>Welcome to your professional workspace.</p>
+            </div>
+        </section>
+
+        <aside class="sidebar right-panel">
+            <div class="panel-head">INSPECTOR</div>
+            <div class="util-card">
+                <label>Line Spacing</label>
+                <select onchange="updateLineSpacing(this.value)">
+                    <option value="1.2">Compact</option>
+                    <option value="1.6" selected>Normal</option>
+                    <option value="2.0">Double</option>
+                </select>
+            </div>
+            <div class="util-card ai-card">
+                <div class="ai-label">✨ MACROMIND AI</div>
+                <button onclick="aiAction('Summarize')">Summarize</button>
+                <button onclick="aiAction('Tone')">Improve Tone</button>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="status-bar">
+        <div id="word-stats">Words: 0 | Reading: 0m</div>
+        <div id="sync-status">Cloud Synchronized</div>
+    </footer>
+
+    <div id="about-modal" class="modal-overlay" onclick="toggleAbout()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <img src="logo.png" class="modal-hero-logo">
+            <h2>NovaScribe Pro</h2>
+            <p>Version 2026.1.0 "Antigravity"</p>
+            <div class="tech-stack">
+                <p>50% Microsoft | 30% Google | 20% LibreOffice</p>
+            </div>
+            <p style="font-size: 11px; opacity: 0.6;">Designed by Adhyayan</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
